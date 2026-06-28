@@ -1,0 +1,25 @@
+@EmployeeApi_HostAddress = http://localhost:5023
+
+### 1. Get all employees
+GET {{EmployeeApi_HostAddress}}/api/employees
+Accept: application/json
+
+### 2. Get employees by city (alpha, min 2, max 50 chars)
+GET {{EmployeeApi_HostAddress}}/api/employees/city/Pune
+Accept: application/json
+
+### 3. Get single employee by Id (int, range 1-9999)
+GET {{EmployeeApi_HostAddress}}/api/employees/1
+Accept: application/json
+
+### 4. Get employees by country (alpha, min 2, max 50 chars)
+GET {{EmployeeApi_HostAddress}}/api/employees/country/India
+Accept: application/json
+
+### 5. Get employees by country and state
+GET {{EmployeeApi_HostAddress}}/api/employees/country/India/state/Maharashtra
+Accept: application/json
+
+### Invalid route - id out of range (returns 404)
+GET {{EmployeeApi_HostAddress}}/api/employees/0
+Accept: application/json
